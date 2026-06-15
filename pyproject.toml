@@ -1,0 +1,23 @@
+[project]
+name = "mono"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "hf>=1.19.0",
+    "torch>=2.11.0",
+    "torchcodec>=0.10.0",
+    "torchvision>=0.26.0",
+]
+
+# 1. Set Jetson AI Lab as the primary default index
+[[tool.uv.index]]
+name = "jetson-lab"
+url = "https://pypi.jetson-ai-lab.io/jp6/cu126"
+default = true
+
+# 2. Demote standard PyPI to a fallback index
+[[tool.uv.index]]
+name = "pypi"
+url = "https://pypi.org/simple"
